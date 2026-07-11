@@ -1,5 +1,6 @@
 import 'package:change_app_theme_application/app_theme_cubit.dart';
 import 'package:change_app_theme_application/app_theme_state.dart';
+import 'package:change_app_theme_application/counter_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -17,9 +18,10 @@ class MyApp extends StatelessWidget {
     return BlocBuilder<AppThemeCubit, AppThemeState>(
       builder: (context, state) {
         return MaterialApp(
+          debugShowCheckedModeBanner: false,
           title: 'Flutter Demo',
           theme: state.isDark ? ThemeData.dark() : ThemeData.light(),
-          home: const HomeScreen(),
+          home: const CounterScreen(),
         );
       },
     );
